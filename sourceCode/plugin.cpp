@@ -10,10 +10,11 @@
 #include "config.h"
 
 #include <opencv2/core/core.hpp>
+#include <opencv2/geometry.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
 #include <opencv2/imgcodecs/imgcodecs.hpp>
 #include <opencv2/highgui/highgui.hpp>
-#include <opencv2/aruco.hpp>
+#include <opencv2/objdetect/aruco_detector.hpp>
 
 //#define SIMD_OPENCV_ENABLE
 //#include <Simd/SimdLib.hpp>
