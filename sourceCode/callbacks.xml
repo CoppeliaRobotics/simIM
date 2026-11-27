@@ -1410,7 +1410,7 @@
                 <description>type of distance (see <enum-ref name="dist" />)</description>
             </param>
             <param name="maskSize" type="int" default="simim_masksize_precise">
-                <description>mask size (see <enum-ref name="masksize" />)</description>
+                <description>mask size (see <enum-ref name="maskSize" />)</description>
             </param>
             <param name="inPlace" type="bool" default="false">
                 <description>if true, the original immage will be converted in place. otherwise, the original image will not be modified and a new image is returned.</description>
