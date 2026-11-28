@@ -10,11 +10,24 @@
 #include "config.h"
 
 #include <opencv2/core/core.hpp>
+
+#define VERSION_VALUE(x,y,z) (10000 * (x) + 100 * (y) + (z))
+#define CV_VERSION_VALUE VERSION_VALUE(CV_VERSION_MAJOR, CV_VERSION_MINOR, CV_VERSION_REVISION)
+
+// aruco moved into the objdetect module in OpenCV 4.7; before that it lived in
+// its own module. OpenCV 5 also split the drawing/geometry API into its own
+// "geometry" module, which does not exist in the 4.x series.
+#if CV_VERSION_VALUE < VERSION_VALUE(4,7,0)
+#include <opencv2/aruco.hpp>
+#else
+#include <opencv2/objdetect/aruco_detector.hpp>
+#endif
+#if CV_VERSION_VALUE >= VERSION_VALUE(5,0,0)
 #include <opencv2/geometry.hpp>
+#endif
 #include <opencv2/imgproc/imgproc.hpp>
 #include <opencv2/imgcodecs/imgcodecs.hpp>
 #include <opencv2/highgui/highgui.hpp>
-#include <opencv2/objdetect/aruco_detector.hpp>
 
 //#define SIMD_OPENCV_ENABLE
 //#include <Simd/SimdLib.hpp>
@@ -51,9 +64,6 @@ namespace cv
     };
 }
 #endif
-
-#define VERSION_VALUE(x,y,z) (10000 * (x) + 100 * (y) + (z))
-#define CV_VERSION_VALUE VERSION_VALUE(CV_VERSION_MAJOR, CV_VERSION_MINOR, CV_VERSION_REVISION)
 
 class Plugin : public sim::Plugin
 {
