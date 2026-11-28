@@ -7,12 +7,16 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Boost COMPONENTS thread REQUIRED)
-# vcpkg still ships OpenCV 4.x only (no "opencv5" port yet), so accept any
-# OpenCV >= 4.7: that is where aruco moved into the objdetect module, which is
-# all this plugin needs. The separate "geometry" module only exists in 5.x.
-find_package(OpenCV 4.7 REQUIRED COMPONENTS core imgproc highgui objdetect imgcodecs videoio)
-if(OpenCV_VERSION_MAJOR GREATER_EQUAL 5)
-    find_package(OpenCV REQUIRED COMPONENTS geometry)
+
+find_package(OpenCV 5 QUIET COMPONENTS core imgproc highgui objdetect imgcodecs videoio geometry)
+if(NOT OpenCV_FOUND)
+    unset(OpenCV_DIR CACHE)
+    find_package(OpenCV 4.7 REQUIRED COMPONENTS core imgproc highgui objdetect imgcodecs videoio)
+endif()
+if(NOT OpenCV_FOUND)
+    message(FATAL_ERROR
+        "OpenCV is required, but neither OpenCV 5.x nor OpenCV >= 4.7 could be found. "
+        "Install one of them or set OpenCV_DIR / CMAKE_PREFIX_PATH.")
 endif()
 message(STATUS "Using OpenCV ${OpenCV_VERSION} (${OpenCV_INSTALL_PATH})")
 
