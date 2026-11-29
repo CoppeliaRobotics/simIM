@@ -8,15 +8,25 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Boost COMPONENTS thread REQUIRED)
 
+# OpenCV 5.x: the drawing/geometry API moved into its own module.
 find_package(OpenCV 5 QUIET COMPONENTS core imgproc highgui objdetect imgcodecs videoio geometry)
+# OpenCV >= 4.7: aruco moved into the objdetect module, so the base package is enough.
 if(NOT OpenCV_FOUND)
     unset(OpenCV_DIR CACHE)
-    find_package(OpenCV 4.7 REQUIRED COMPONENTS core imgproc highgui objdetect imgcodecs videoio)
+    find_package(OpenCV 4.7 QUIET COMPONENTS core imgproc highgui objdetect imgcodecs videoio)
+endif()
+# OpenCV 4.6 and earlier: aruco is a separate module and only ships with
+# opencv_contrib (vcpkg: opencv4[contrib]).
+if(NOT OpenCV_FOUND)
+    unset(OpenCV_DIR CACHE)
+    message(STATUS "No OpenCV >= 4.7 found, falling back to OpenCV 4.6 (opencv_contrib required)")
+    find_package(OpenCV 4.6 QUIET COMPONENTS core imgproc highgui objdetect imgcodecs videoio aruco)
 endif()
 if(NOT OpenCV_FOUND)
     message(FATAL_ERROR
-        "OpenCV is required, but neither OpenCV 5.x nor OpenCV >= 4.7 could be found. "
-        "Install one of them or set OpenCV_DIR / CMAKE_PREFIX_PATH.")
+        "OpenCV is required, but no OpenCV 5.x, no OpenCV >= 4.7 and no OpenCV 4.6 "
+        "built with opencv_contrib could be found. Install one of them or set "
+        "OpenCV_DIR / CMAKE_PREFIX_PATH.")
 endif()
 message(STATUS "Using OpenCV ${OpenCV_VERSION} (${OpenCV_INSTALL_PATH})")
 
